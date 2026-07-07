@@ -35,7 +35,7 @@ func (h *DBHandler) CreateNotes(w http.ResponseWriter, r *http.Request) {
 		writeJSON(w, http.StatusBadRequest, map[string]string{"error": "invalid body"})
 		return
 	}
-	command, err := h.Pool.Exec(r.Context(), "INSERT INTO notes (user_id, text) VALUES ($1, $2)", userId, req.Text)
+	_, err := h.Pool.Exec(r.Context(), "INSERT INTO notes (user_id, text) VALUES ($1, $2)", userId, req.Text)
 	if err != nil {
 		writeJSON(w, http.StatusInternalServerError, map[string]string{"error": err.Error()})
 		return
