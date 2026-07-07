@@ -14,7 +14,6 @@ import (
 )
 
 func main() {
-	godotenv.Load()
 	if err := godotenv.Load(); err != nil {
 		log.Fatal("ошибка загрузки .env")
 	}
